@@ -2,8 +2,7 @@
     <div class="sidebar-header">
         <div class="d-flex justify-content-between align-items-center">
             <div class="logo">
-                <a href="{{ route('dashboard') }}" class="fs-4 fw-bold" style="text-decoration: none;">
-                    <i class="bi bi-cpu-fill text-primary"></i> SiLab Admin
+            <img src="{{ asset('img/silab-logo.png') }}" alt="SiLab Logo" style="height: 50px;" class="me-2">
                 </a>
             </div>
             <div class="toggler">
