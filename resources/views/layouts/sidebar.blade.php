@@ -2,13 +2,30 @@
     <div class="sidebar-header">
         <div class="d-flex justify-content-between align-items-center">
             <div class="logo">
-            <img src="{{ asset('img/silab-logo.png') }}" alt="SiLab Logo" style="height: 50px;" class="me-2">
+                <a href="{{ route('dashboard') }}" class="d-flex align-items-center text-decoration-none">
+                    <img src="{{ asset('img/silab-logo.png') }}" alt="SiLab Logo" style="height: 40px;" class="me-2" onerror="this.style.display='none'">
+                    <span class="fs-4 fw-bold text-primary">Si<span class="text-success">Lab</span></span>
                 </a>
             </div>
             <div class="toggler">
                 <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
             </div>
         </div>
+
+        @auth
+        <!-- Status Role User di Sidebar -->
+        <div class="mt-3 p-2 rounded bg-light border d-flex align-items-center">
+            <div class="avatar avatar-md bg-{{ Auth::user()->isAdmin() ? 'primary' : 'success' }} text-white me-2 d-flex align-items-center justify-content-center rounded-circle" style="width: 36px; height: 36px;">
+                <i class="bi {{ Auth::user()->isAdmin() ? 'bi-shield-check' : 'bi-mortarboard' }}"></i>
+            </div>
+            <div class="overflow-hidden">
+                <div class="fw-bold text-truncate" style="font-size: 13px;">{{ Auth::user()->name }}</div>
+                <span class="badge {{ Auth::user()->isAdmin() ? 'bg-primary' : 'bg-success' }}" style="font-size: 11px;">
+                    Role: {{ Auth::user()->role_name }}
+                </span>
+            </div>
+        </div>
+        @endauth
     </div>
     <div class="sidebar-menu">
         <ul class="menu">
@@ -28,14 +45,16 @@
                 </a>
             </li>
 
+            @if(Auth::user()->isAdmin())
             <li class="sidebar-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
                 <a href="{{ route('users.index') }}" class="sidebar-link">
                     <i class="bi bi-people-fill"></i>
-                    <span>Data User</span>
+                    <span>Data User <span class="badge bg-primary ms-1" style="font-size: 10px;">Admin</span></span>
                 </a>
             </li>
+            @endif
 
-            <li class="sidebar-title">Transaksi & Lainnya</li>
+            <li class="sidebar-title">Transaksi &amp; Lainnya</li>
 
             <li class="sidebar-item {{ request()->routeIs('peminjaman.*') ? 'active' : '' }}">
                 <a href="{{ route('peminjaman.index') }}" class="sidebar-link">
@@ -44,12 +63,14 @@
                 </a>
             </li>
 
+            @if(Auth::user()->isAdmin())
             <li class="sidebar-item {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
                 <a href="{{ route('kategori.index') }}" class="sidebar-link">
                     <i class="bi bi-tags-fill"></i>
-                    <span>Kategori Alat</span>
+                    <span>Kategori Alat <span class="badge bg-primary ms-1" style="font-size: 10px;">Admin</span></span>
                 </a>
             </li>
+            @endif
 
             <li class="sidebar-title">Lab &amp; Jadwal</li>
 

@@ -56,11 +56,16 @@
                                 <i class="bi bi-shield-lock"></i>
                             </div>
                         </div>
-                        <div class="form-check form-check-lg d-flex align-items-end">
-                            <input class="form-check-input me-2" type="checkbox" name="remember" id="remember_me">
-                            <label class="form-check-label text-gray-600" for="remember_me">
-                                Ingat Saya
-                            </label>
+                        <div class="form-check form-check-lg d-flex align-items-center justify-content-between mb-2">
+                            <div>
+                                <input class="form-check-input me-2" type="checkbox" name="remember" id="remember_me">
+                                <label class="form-check-label text-gray-600" for="remember_me">
+                                    Ingat Saya
+                                </label>
+                            </div>
+                            <div>
+                                <a href="{{ route('password.request') }}" class="font-bold text-primary small">Lupa Password?</a>
+                            </div>
                         </div>
                         <button type="submit" class="btn btn-primary btn-block btn-lg shadow-lg mt-4">Log in</button>
                     </form>

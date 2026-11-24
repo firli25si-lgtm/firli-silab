@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'is_admin'])]
+#[Fillable(['name', 'email', 'password', 'is_admin', 'role'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -36,7 +36,23 @@ class User extends Authenticatable
      */
     public function isAdmin(): bool
     {
-        return $this->is_admin;
+        return $this->role === 'admin' || (bool) $this->is_admin;
+    }
+
+    /**
+     * Check if user is peminjam / customer
+     */
+    public function isPeminjam(): bool
+    {
+        return !$this->isAdmin();
+    }
+
+    /**
+     * Get formatted role name
+     */
+    public function getRoleNameAttribute(): string
+    {
+        return $this->isAdmin() ? 'Admin' : 'Peminjam (Mahasiswa)';
     }
 
     /**

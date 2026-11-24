@@ -61,51 +61,57 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'verified'])->group(function () {
-    // Profile
+    // Profile (Bisa diakses semua role)
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Kategori
-    Route::resource('kategori', KategoriController::class);
-
-    // Data Barang / Alat (Mendukung path /data-barang, /data-barang.html, dan /alat)
+    // Data Barang / Alat (Dapat dilihat oleh semua role terotentikasi)
     Route::get('/data-barang', function () {
         $alat = \App\Models\Alat::with('kategori')->paginate(10);
         return view('data-barang', compact('alat'));
     })->name('data-barang');
     Route::get('/data-barang.html', fn () => redirect()->route('data-barang'));
 
-    // Alat
-    Route::resource('alat', AlatController::class);
-    Route::patch('alat/{alat}/stock', [AlatController::class, 'updateStock'])
-        ->name('alat.stock');
-
-    // Modul CRUD User (Sesuai tugas Firli 'CRUD User dan Partial View')
-    Route::resource('users', UserController::class);
-    Route::get('/user.html', fn () => redirect()->route('users.index'));
-    Route::get('/user-form.html', fn () => redirect()->route('users.create'));
-
-    // Peminjaman
+    // Peminjaman (Admin & Peminjam bisa akses form & daftar peminjaman)
     Route::resource('peminjaman', PeminjamanController::class);
-    
-    // Peminjaman Actions (Admin only - will add middleware later)
-    Route::prefix('peminjaman/{peminjaman}')->group(function () {
-        Route::post('approve', [PeminjamanController::class, 'approve'])
-            ->name('peminjaman.approve');
-        Route::post('reject', [PeminjamanController::class, 'reject'])
-            ->name('peminjaman.reject');
-        Route::post('mark-as-borrowed', [PeminjamanController::class, 'markAsBorrowed'])
-            ->name('peminjaman.mark-as-borrowed');
-        Route::post('return', [PeminjamanController::class, 'returnItem'])
-            ->name('peminjaman.return');
+
+    // ==========================================
+    // KHUSUS ROLE ADMIN (Authorization Middleware)
+    // ==========================================
+    Route::middleware(['role:admin'])->group(function () {
+        // Modul CRUD User (Hanya Admin)
+        Route::resource('users', UserController::class);
+        Route::get('/user.html', fn () => redirect()->route('users.index'));
+        Route::get('/user-form.html', fn () => redirect()->route('users.create'));
+
+        // Kelola Kategori (Hanya Admin)
+        Route::resource('kategori', KategoriController::class);
+
+        // CRUD Alat & Update Stok (Hanya Admin)
+        Route::resource('alat', AlatController::class)->except(['index', 'show']);
+        Route::patch('alat/{alat}/stock', [AlatController::class, 'updateStock'])->name('alat.stock');
+
+        // Approval Peminjaman (Hanya Admin)
+        Route::prefix('peminjaman/{peminjaman}')->group(function () {
+            Route::post('approve', [PeminjamanController::class, 'approve'])->name('peminjaman.approve');
+            Route::post('reject', [PeminjamanController::class, 'reject'])->name('peminjaman.reject');
+            Route::post('mark-as-borrowed', [PeminjamanController::class, 'markAsBorrowed'])->name('peminjaman.mark-as-borrowed');
+            Route::post('return', [PeminjamanController::class, 'returnItem'])->name('peminjaman.return');
+        });
+
+        // CRUD Laboratorium & Jadwal Praktikum (Hanya Admin)
+        Route::resource('laboratorium', LaboratoriumController::class)->except(['index', 'show']);
+        Route::resource('jadwal-praktikum', JadwalPraktikumController::class)->except(['index', 'show']);
     });
 
-    // Laboratorium — CRUD 1 (Eloquent ORM)
-    Route::resource('laboratorium', LaboratoriumController::class);
-
-    // Jadwal Praktikum — CRUD 2 (Query Builder)
-    Route::resource('jadwal-praktikum', JadwalPraktikumController::class);
+    // Read-only untuk Alat, Laboratorium, dan Jadwal Praktikum
+    Route::get('alat', [AlatController::class, 'index'])->name('alat.index');
+    Route::get('alat/{alat}', [AlatController::class, 'show'])->name('alat.show');
+    Route::get('laboratorium', [LaboratoriumController::class, 'index'])->name('laboratorium.index');
+    Route::get('laboratorium/{laboratorium}', [LaboratoriumController::class, 'show'])->name('laboratorium.show');
+    Route::get('jadwal-praktikum', [JadwalPraktikumController::class, 'index'])->name('jadwal-praktikum.index');
+    Route::get('jadwal-praktikum/{jadwal_praktikum}', [JadwalPraktikumController::class, 'show'])->name('jadwal-praktikum.show');
 });
 
 require __DIR__.'/auth.php';

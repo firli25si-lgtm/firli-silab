@@ -15,18 +15,37 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create admin user
-        User::factory()->create([
-            'name' => 'Admin SiLab',
-            'email' => 'admin@silab.com',
+        // Create admin user (Khusus role Admin tidak ada registrasi mandiri, dibuat via Seeder)
+        User::firstOrCreate(
+            ['email' => 'admin@silab.com'],
+            [
+                'name' => 'Admin SiLab',
+                'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'is_admin' => true,
+                'role' => 'admin',
+            ]
+        );
+
+        // Update existing admin if already present
+        User::where('email', 'admin@silab.com')->update([
             'is_admin' => true,
+            'role' => 'admin',
         ]);
 
-        // Create test user
-        User::factory()->create([
-            'name' => 'User Test',
-            'email' => 'user@silab.com',
-            'is_admin' => false,
+        // Create sample mahasiswa / peminjam user
+        User::firstOrCreate(
+            ['email' => 'user@silab.com'],
+            [
+                'name' => 'User Mahasiswa',
+                'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'is_admin' => false,
+                'role' => 'peminjam',
+            ]
+        );
+
+        // Update other existing non-admin users to role peminjam
+        User::where('email', '!=', 'admin@silab.com')->whereNull('role')->update([
+            'role' => 'peminjam',
         ]);
 
         // Create kategoris

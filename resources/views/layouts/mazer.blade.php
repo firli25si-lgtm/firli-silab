@@ -28,9 +28,13 @@
                 <a href="#" class="burger-btn d-block d-xl-none">
                     <i class="bi bi-justify fs-3"></i>
                 </a>
-                <div class="d-none d-md-flex align-items-center ms-auto">
-                    <a href="{{ route('profile.edit') }}" class="badge bg-light-primary text-primary px-3 py-2 me-3 text-decoration-none">
-                        <i class="bi bi-person-circle me-1"></i> {{ Auth::user()->name ?? 'User' }} ({{ Auth::user()->is_admin ? 'Admin Lab' : 'Mahasiswa' }})
+                <div class="d-flex align-items-center ms-auto">
+                    <span class="badge {{ Auth::user()->isAdmin() ? 'bg-primary' : 'bg-success' }} px-3 py-2 me-2">
+                        <i class="bi {{ Auth::user()->isAdmin() ? 'bi-shield-lock-fill' : 'bi-person-badge-fill' }} me-1"></i>
+                        Role: {{ Auth::user()->role_name }}
+                    </span>
+                    <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary btn-sm px-3 py-1">
+                        <i class="bi bi-person-circle me-1"></i> {{ Auth::user()->name }}
                     </a>
                 </div>
             </header>

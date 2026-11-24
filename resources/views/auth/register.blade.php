@@ -24,7 +24,10 @@
                         </a>
                     </div>
                     <h1 class="auth-title">Daftar Akun</h1>
-                    <p class="auth-subtitle mb-4">Daftarkan akun Anda untuk mengakses layanan SiLab.</p>
+                    <p class="auth-subtitle mb-4">Daftarkan akun Mahasiswa/Peminjam untuk mengakses layanan SiLab.</p>
+                    <div class="alert alert-light-primary py-2 px-3 mb-3 text-muted small">
+                        <i class="bi bi-info-circle me-1 text-primary"></i> Pendaftaran otomatis mendapatkan hak akses sebagai <strong>Peminjam (Mahasiswa)</strong>.
+                    </div>
 
                     @if ($errors->any())
                         <div class="alert alert-danger py-2 mb-4">
