@@ -3,12 +3,16 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Mail\RegisterResetPasswordMail;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -45,6 +49,15 @@ class RegisteredUserController extends Controller
         ]);
 
         event(new Registered($user));
+
+        // Kirim Email berisi link Reset Password saat registrasi berhasil
+        try {
+            $token = Password::broker()->createToken($user);
+            $resetUrl = route('password.reset', ['token' => $token, 'email' => $user->email]);
+            Mail::to($user->email)->send(new RegisterResetPasswordMail($user, $resetUrl));
+        } catch (\Throwable $e) {
+            Log::warning('Gagal mengirim email reset password saat registrasi: '.$e->getMessage());
+        }
 
         Auth::login($user);
 

@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\StatusPeminjamanMail;
 use App\Models\Alat;
 use App\Models\Peminjaman;
 use App\Models\PeminjamanDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class PeminjamanController extends Controller
 {
@@ -244,6 +247,9 @@ class PeminjamanController extends Controller
 
             DB::commit();
 
+            // Kirim Email notifikasi status peminjaman disetujui ke mahasiswa
+            $this->sendStatusEmail($peminjaman);
+
             return back()->with('success', 'Peminjaman berhasil disetujui.');
 
         } catch (\Exception $e) {
@@ -271,6 +277,9 @@ class PeminjamanController extends Controller
             'approved_by' => Auth::id(),
             'approved_at' => now(),
         ]);
+
+        // Kirim Email notifikasi status peminjaman ditolak ke mahasiswa
+        $this->sendStatusEmail($peminjaman);
 
         return back()->with('success', 'Peminjaman berhasil ditolak.');
     }
@@ -335,6 +344,21 @@ class PeminjamanController extends Controller
         } catch (\Exception $e) {
             DB::rollback();
             return back()->with('error', $e->getMessage());
+        }
+    }
+
+    /**
+     * Send status notification email to peminjaman owner.
+     */
+    private function sendStatusEmail(Peminjaman $peminjaman): void
+    {
+        try {
+            $peminjaman->loadMissing(['user', 'details.alat']);
+            if ($peminjaman->user && $peminjaman->user->email) {
+                Mail::to($peminjaman->user->email)->send(new StatusPeminjamanMail($peminjaman));
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Gagal mengirim email status peminjaman: '.$e->getMessage());
         }
     }
 }
