@@ -17,8 +17,20 @@ class GoogleAuthController extends Controller
     /**
      * Redirect the user to the Google authentication page.
      */
-    public function redirect(): RedirectResponse
+    public function redirect(Request $request): RedirectResponse
     {
+        // Samakan host dengan GOOGLE_REDIRECT_URI (mis. 127.0.0.1 -> localhost) agar cookie session OAuth tidak mismatch
+        $redirectUri = config('services.google.redirect');
+        $targetHost = is_string($redirectUri) ? parse_url($redirectUri, PHP_URL_HOST) : null;
+
+        if ($targetHost && $request->getHost() !== $targetHost) {
+            $scheme = parse_url($redirectUri, PHP_URL_SCHEME) ?: $request->getScheme();
+            $port = parse_url($redirectUri, PHP_URL_PORT);
+            $targetUrl = $scheme.'://'.$targetHost.($port ? ':'.$port : '').$request->getRequestUri();
+
+            return redirect()->away($targetUrl);
+        }
+
         return Socialite::driver('google')->redirect();
     }
 
