@@ -26,8 +26,11 @@
                 <a href="#" class="burger-btn d-block d-xl-none">
                     <i class="bi bi-justify fs-3"></i>
                 </a>
-                <div class="user-menu ms-auto d-flex align-items-center">
-                    <span class="me-3 text-muted fw-bold">{{ auth()->user()->name ?? 'User' }}</span>
+                <div class="user-menu ms-auto d-flex align-items-center gap-2">
+                    @if (auth()->check() && auth()->user()->profile_photo_url)
+                        <img src="{{ auth()->user()->profile_photo_url }}" alt="{{ auth()->user()->name }}" class="rounded-circle border" style="width: 30px; height: 30px; object-fit: cover;">
+                    @endif
+                    <span class="me-2 text-muted fw-bold">{{ auth()->user()->name ?? 'User' }}</span>
                     <span class="badge bg-primary text-uppercase">{{ auth()->user()->role ?? 'Admin' }}</span>
                 </div>
             </header>

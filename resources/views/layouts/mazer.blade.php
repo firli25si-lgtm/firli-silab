@@ -33,8 +33,13 @@
                         <i class="bi {{ Auth::user()->isAdmin() ? 'bi-shield-lock-fill' : 'bi-person-badge-fill' }} me-1"></i>
                         Role: {{ Auth::user()->role_name }}
                     </span>
-                    <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary btn-sm px-3 py-1">
-                        <i class="bi bi-person-circle me-1"></i> {{ Auth::user()->name }}
+                    <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary btn-sm px-3 py-1 d-inline-flex align-items-center gap-2">
+                        @if (Auth::user()->profile_photo_url)
+                            <img src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}" class="rounded-circle" style="width: 24px; height: 24px; object-fit: cover;">
+                        @else
+                            <i class="bi bi-person-circle"></i>
+                        @endif
+                        <span>{{ Auth::user()->name }}</span>
                     </a>
                 </div>
             </header>

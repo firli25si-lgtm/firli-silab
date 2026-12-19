@@ -35,6 +35,7 @@
                         <thead>
                             <tr>
                                 <th>NO</th>
+                                <th>FOTO</th>
                                 <th>NAMA LENGKAP</th>
                                 <th>EMAIL</th>
                                 <th>ROLE</th>
@@ -46,6 +47,15 @@
                             @forelse ($users as $index => $u)
                                 <tr>
                                     <td class="text-bold-500">{{ $users->firstItem() + $index }}</td>
+                                    <td>
+                                        @if ($u->profile_photo_url)
+                                            <img src="{{ $u->profile_photo_url }}" alt="{{ $u->name }}" class="rounded-circle border" style="width: 42px; height: 42px; object-fit: cover;">
+                                        @else
+                                            <div class="rounded-circle bg-light text-secondary d-inline-flex align-items-center justify-content-center border" style="width: 42px; height: 42px;">
+                                                <i class="bi bi-person-fill"></i>
+                                            </div>
+                                        @endif
+                                    </td>
                                     <td class="fw-bold">{{ $u->name }}</td>
                                     <td>{{ $u->email }}</td>
                                     <td>
@@ -58,18 +68,18 @@
                                     <td>{{ $u->created_at ? $u->created_at->format('d M Y H:i') : '-' }}</td>
                                     <td>
                                         <div class="d-flex gap-1">
+                                            <a href="{{ route('users.edit', $u) }}" class="btn btn-sm btn-warning">Edit</a>
                                             <form action="{{ route('users.destroy', $u) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus user ini?');">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
                                             </form>
-                                            </div>
                                         </div>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="text-center text-muted py-4">Belum ada data user.</td>
+                                    <td colspan="7" class="text-center text-muted py-4">Belum ada data user.</td>
                                 </tr>
                             @endforelse
                         </tbody>

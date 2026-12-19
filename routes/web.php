@@ -22,15 +22,23 @@ Route::get('/', function () {
         ->where('status', '!=', 'nonaktif')
         ->take(4)
         ->get();
-    return view('welcome', compact('laboratoriums'));
+    $alats = \App\Models\Alat::with(['kategori', 'images'])->latest()->get();
+    $kategoris = \App\Models\Kategori::all();
+
+    return view('welcome', compact('laboratoriums', 'alats', 'kategoris'));
 })->name('home');
 
 // Guest Pages (Sesuai folder silab-guest)
 Route::get('/about', fn () => view('guest.about'))->name('guest.about');
 Route::get('/about.html', fn () => view('guest.about'));
 
-Route::get('/service', fn () => view('guest.service'))->name('guest.service');
-Route::get('/service.html', fn () => view('guest.service'));
+Route::get('/service', function () {
+    $alats = \App\Models\Alat::with(['kategori', 'images'])->latest()->get();
+    $kategoris = \App\Models\Kategori::all();
+
+    return view('guest.service', compact('alats', 'kategoris'));
+})->name('guest.service');
+Route::get('/service.html', fn () => redirect()->route('guest.service'));
 
 Route::get('/project', fn () => view('guest.project'))->name('guest.project');
 Route::get('/project.html', fn () => view('guest.project'));
@@ -96,6 +104,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // CRUD Alat & Update Stok (Hanya Admin)
         Route::resource('alat', AlatController::class)->except(['index', 'show']);
         Route::patch('alat/{alat}/stock', [AlatController::class, 'updateStock'])->name('alat.stock');
+        Route::delete('alat/{alat}/images/{alatImage}', [AlatController::class, 'destroyImage'])->name('alat.images.destroy');
 
         // Approval Peminjaman (Hanya Admin)
         Route::prefix('peminjaman/{peminjaman}')->group(function () {

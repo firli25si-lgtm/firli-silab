@@ -69,6 +69,7 @@
                     <thead class="table-light">
                         <tr>
                             <th style="width: 50px;">NO</th>
+                            <th>FOTO</th>
                             <th>KODE</th>
                             <th>NAMA ALAT</th>
                             <th>KATEGORI</th>
@@ -82,6 +83,21 @@
                         @forelse ($alats as $index => $item)
                             <tr>
                                 <td class="text-bold-500">{{ $alats->firstItem() + $index }}</td>
+                                <td>
+                                    @php $thumbPaths = $item->all_image_paths; @endphp
+                                    @if(count($thumbPaths) > 0)
+                                        <div class="position-relative d-inline-block">
+                                            <img src="{{ asset('storage/' . $thumbPaths[0]) }}" alt="{{ $item->nama_alat }}" class="rounded border" style="width: 48px; height: 48px; object-fit: cover;">
+                                            @if(count($thumbPaths) > 1)
+                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary" style="font-size: 10px;">
+                                                    {{ count($thumbPaths) }}
+                                                </span>
+                                            @endif
+                                        </div>
+                                    @else
+                                        <span class="text-muted small">-</span>
+                                    @endif
+                                </td>
                                 <td><span class="badge bg-light-primary text-primary font-monospace">{{ $item->kode_alat }}</span></td>
                                 <td class="fw-bold">
                                     <a href="{{ route('alat.show', $item->id) }}" class="text-dark">

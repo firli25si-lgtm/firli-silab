@@ -88,13 +88,31 @@
                     </div>
 
                     <div class="col-12 mb-4">
-                        <label for="gambar" class="form-label">Foto Alat (Biarkan kosong jika tidak diubah)</label>
-                        @if($alat->gambar)
+                        <label for="images" class="form-label">Foto Alat (Bisa Upload Lebih dari 1 Gambar)</label>
+                        @php
+                            $existingImages = $alat->images;
+                        @endphp
+                        @if($existingImages->isNotEmpty())
+                            <div class="row g-2 mb-3">
+                                @foreach($existingImages as $img)
+                                    <div class="col-6 col-md-3 col-lg-2">
+                                        <div class="border rounded p-2 text-center bg-light">
+                                            <img src="{{ asset('storage/' . $img->image_path) }}" alt="Foto Alat" class="img-fluid rounded mb-2" style="height: 90px; width: 100%; object-fit: cover;">
+                                            <div class="form-check d-flex justify-content-center align-items-center gap-1">
+                                                <input class="form-check-input" type="checkbox" name="delete_images[]" value="{{ $img->id }}" id="del_img_{{ $img->id }}">
+                                                <label class="form-check-label text-danger small" for="del_img_{{ $img->id }}">Hapus</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @elseif($alat->gambar)
                             <div class="mb-2">
                                 <img src="{{ asset('storage/' . $alat->gambar) }}" alt="Foto Alat" class="img-thumbnail" style="max-height: 120px;">
                             </div>
                         @endif
-                        <input type="file" id="gambar" name="gambar" class="form-control" accept="image/*">
+                        <input type="file" id="images" name="images[]" class="form-control @error('images.*') is-invalid @enderror" accept="image/jpeg,image/png,image/jpg,image/gif,image/webp" multiple>
+                        <small class="text-muted">Pilih satu atau beberapa gambar baru untuk ditambahkan ke galeri alat. Format: JPG, PNG, GIF, WEBP (Maks 2MB/file).</small>
                     </div>
                 </div>
 

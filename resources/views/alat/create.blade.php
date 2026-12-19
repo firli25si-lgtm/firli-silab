@@ -82,9 +82,9 @@
                     </div>
 
                     <div class="col-12 mb-4">
-                        <label for="gambar" class="form-label">Foto Alat (Opsional)</label>
-                        <input type="file" id="gambar" name="gambar" class="form-control" accept="image/*">
-                        <small class="text-muted">Format: JPG, PNG, GIF. Maks: 2MB.</small>
+                        <label for="images" class="form-label">Foto Alat (Bisa Upload Lebih dari 1 Gambar)</label>
+                        <input type="file" id="images" name="images[]" class="form-control @error('images.*') is-invalid @enderror" accept="image/jpeg,image/png,image/jpg,image/gif,image/webp" multiple>
+                        <small class="text-muted">Pilih 1 atau beberapa gambar sekaligus. Format: JPG, PNG, GIF, WEBP. Maks: 2MB per file.</small>
                     </div>
                 </div>
 

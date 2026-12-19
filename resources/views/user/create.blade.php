@@ -34,8 +34,17 @@
                         </a>
                     </div>
                     <div class="card-body">
-                        <form action="{{ route('users.store') }}" method="POST">
+                        <form action="{{ route('users.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
+                            <div class="form-group mb-3">
+                                <label for="profile_picture" class="form-label">Foto Profil (Opsional)</label>
+                                <input type="file" id="profile_picture" name="profile_picture" class="form-control @error('profile_picture') is-invalid @enderror" accept="image/jpeg,image/png,image/jpg,image/gif,image/webp">
+                                <small class="text-muted">Format: JPG, PNG, GIF, WEBP. Maks: 2MB.</small>
+                                @error('profile_picture')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
                             <div class="form-group mb-3">
                                 <label for="name" class="form-label">Nama Lengkap</label>
                                 <input type="text" id="name" name="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name', 'Ahmad Firli') }}" required>

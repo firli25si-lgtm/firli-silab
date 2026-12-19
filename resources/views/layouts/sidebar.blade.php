@@ -15,9 +15,13 @@
         @auth
         <!-- Status Role User di Sidebar -->
         <div class="mt-3 p-2 rounded bg-light border d-flex align-items-center">
-            <div class="avatar avatar-md bg-{{ Auth::user()->isAdmin() ? 'primary' : 'success' }} text-white me-2 d-flex align-items-center justify-content-center rounded-circle" style="width: 36px; height: 36px;">
-                <i class="bi {{ Auth::user()->isAdmin() ? 'bi-shield-check' : 'bi-mortarboard' }}"></i>
-            </div>
+            @if (Auth::user()->profile_photo_url)
+                <img src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}" class="rounded-circle me-2 border" style="width: 36px; height: 36px; object-fit: cover; flex-shrink: 0;">
+            @else
+                <div class="avatar avatar-md bg-{{ Auth::user()->isAdmin() ? 'primary' : 'success' }} text-white me-2 d-flex align-items-center justify-content-center rounded-circle" style="width: 36px; height: 36px; flex-shrink: 0;">
+                    <i class="bi {{ Auth::user()->isAdmin() ? 'bi-shield-check' : 'bi-mortarboard' }}"></i>
+                </div>
+            @endif
             <div class="overflow-hidden">
                 <div class="fw-bold text-truncate" style="font-size: 13px;">{{ Auth::user()->name }}</div>
                 <span class="badge {{ Auth::user()->isAdmin() ? 'bg-primary' : 'bg-success' }}" style="font-size: 11px;">

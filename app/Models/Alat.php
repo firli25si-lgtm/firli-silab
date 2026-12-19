@@ -35,6 +35,27 @@ class Alat extends Model
         return $this->hasMany(PeminjamanDetail::class, 'alat_id');
     }
 
+    public function images(): HasMany
+    {
+        return $this->hasMany(AlatImage::class, 'alat_id');
+    }
+
+    /**
+     * Get all unique image paths (from alat_images relation + legacy gambar column)
+     *
+     * @return array<int, string>
+     */
+    public function getAllImagePathsAttribute(): array
+    {
+        $paths = $this->images->pluck('image_path')->filter()->values()->all();
+
+        if ($this->gambar && ! in_array($this->gambar, $paths, true)) {
+            array_unshift($paths, $this->gambar);
+        }
+
+        return $paths;
+    }
+
     /**
      * Generate kode alat otomatis
      */

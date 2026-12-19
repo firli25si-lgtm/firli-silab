@@ -128,146 +128,24 @@
                         <button class="btn active filter-btn" data-category="all">
                             <i class="fa fa-layer-group me-1"></i> Semua Kategori
                         </button>
-                        <button class="btn filter-btn" data-category="elektronik">
-                            <i class="fa fa-bolt me-1"></i> Alat Elektronik
-                        </button>
-                        <button class="btn filter-btn" data-category="sensor">
-                            <i class="fa fa-microchip me-1"></i> Sensor &amp; Modul
-                        </button>
-                        <button class="btn filter-btn" data-category="handheld">
-                            <i class="fa fa-tools me-1"></i> Tools Handheld
-                        </button>
+                        @foreach($kategoris ?? [] as $kat)
+                            <button class="btn filter-btn" data-category="kat-{{ $kat->id }}">
+                                <i class="fa fa-tag me-1"></i> {{ $kat->nama_kategori }}
+                            </button>
+                        @endforeach
                     </div>
                 </div>
             </div>
 
             <!-- Tools Grid -->
             <div class="row g-4" id="toolGrid">
-                <!-- 1. Oscilloscope -->
-                <div class="col-lg-4 col-md-6 tool-item elektronik wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="lab-card shadow-sm h-100 d-flex flex-column">
-                        <div class="lab-img-wrapper">
-                            <img src="{{ asset('img/lab-oscilloscope.svg') }}" alt="Digital Oscilloscope">
-                            <span class="badge badge-available position-absolute top-0 end-0 m-3">
-                                <i class="fa fa-check-circle me-1"></i>Tersedia: 6 Unit
-                            </span>
-                        </div>
-                        <div class="p-4 d-flex flex-column flex-grow-1">
-                            <span class="badge bg-light text-primary border mb-2 align-self-start">Alat Elektronik</span>
-                            <h5 class="fw-bold mb-1">Oscilloscope Digital 100MHz</h5>
-                            <small class="text-muted mb-2">Kode: ELK-OSC-01</small>
-                            <p class="text-muted small mb-3 flex-grow-1">4 Channel Digital Storage Oscilloscope dengan bandwidth 100MHz, real-time sample rate 1GSa/s, dan USB logging.</p>
-                            <a href="{{ url('/#form-pinjam') }}" class="btn btn-primary btn-sm rounded-pill w-100 fw-bold">
-                                <i class="fa fa-clipboard-check me-1"></i>Ajukan Pinjam Alat Ini
-                            </a>
-                        </div>
+                @forelse($alats ?? [] as $alat)
+                    @include('guest.partials.alat-card', ['alat' => $alat, 'context' => 'service', 'showDetailModal' => false])
+                @empty
+                    <div class="col-12 text-center py-5">
+                        <p class="text-muted">Belum ada data alat laboratorium yang tersedia.</p>
                     </div>
-                </div>
-
-                <!-- 2. Function Generator -->
-                <div class="col-lg-4 col-md-6 tool-item elektronik wow fadeInUp" data-wow-delay="0.2s">
-                    <div class="lab-card shadow-sm h-100 d-flex flex-column">
-                        <div class="lab-img-wrapper">
-                            <img src="{{ asset('img/lab-func-gen.svg') }}" alt="Function Generator">
-                            <span class="badge badge-available position-absolute top-0 end-0 m-3">
-                                <i class="fa fa-check-circle me-1"></i>Tersedia: 4 Unit
-                            </span>
-                        </div>
-                        <div class="p-4 d-flex flex-column flex-grow-1">
-                            <span class="badge bg-light text-primary border mb-2 align-self-start">Alat Elektronik</span>
-                            <h5 class="fw-bold mb-1">Function Generator DDS 25MHz</h5>
-                            <small class="text-muted mb-2">Kode: ELK-GEN-02</small>
-                            <p class="text-muted small mb-3 flex-grow-1">Dual-channel Arbitrary Waveform Generator dengan modulasi sinyal Sinus, Kotak, Segitiga, dan Pulsa.</p>
-                            <a href="{{ url('/#form-pinjam') }}" class="btn btn-primary btn-sm rounded-pill w-100 fw-bold">
-                                <i class="fa fa-clipboard-check me-1"></i>Ajukan Pinjam Alat Ini
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. Multimeter -->
-                <div class="col-lg-4 col-md-6 tool-item elektronik wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="lab-card shadow-sm h-100 d-flex flex-column">
-                        <div class="lab-img-wrapper">
-                            <img src="{{ asset('img/lab-multimeter.svg') }}" alt="Digital Multimeter">
-                            <span class="badge badge-available position-absolute top-0 end-0 m-3">
-                                <i class="fa fa-check-circle me-1"></i>Tersedia: 12 Unit
-                            </span>
-                        </div>
-                        <div class="p-4 d-flex flex-column flex-grow-1">
-                            <span class="badge bg-light text-primary border mb-2 align-self-start">Alat Elektronik</span>
-                            <h5 class="fw-bold mb-1">Digital Multimeter True RMS</h5>
-                            <small class="text-muted mb-2">Kode: ELK-DMM-03</small>
-                            <p class="text-muted small mb-3 flex-grow-1">Pengukur presisi tinggi Auto-Ranging untuk Tegangan AC/DC, Arus hingga 10A, Hambatan, dan Kontinuitas.</p>
-                            <a href="{{ url('/#form-pinjam') }}" class="btn btn-primary btn-sm rounded-pill w-100 fw-bold">
-                                <i class="fa fa-clipboard-check me-1"></i>Ajukan Pinjam Alat Ini
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. Power Supply -->
-                <div class="col-lg-4 col-md-6 tool-item elektronik wow fadeInUp" data-wow-delay="0.4s">
-                    <div class="lab-card shadow-sm h-100 d-flex flex-column">
-                        <div class="lab-img-wrapper">
-                            <img src="{{ asset('img/lab-power-supply.svg') }}" alt="Power Supply">
-                            <span class="badge badge-available position-absolute top-0 end-0 m-3">
-                                <i class="fa fa-check-circle me-1"></i>Tersedia: 8 Unit
-                            </span>
-                        </div>
-                        <div class="p-4 d-flex flex-column flex-grow-1">
-                            <span class="badge bg-light text-primary border mb-2 align-self-start">Alat Elektronik</span>
-                            <h5 class="fw-bold mb-1">DC Power Supply 30V 5A</h5>
-                            <small class="text-muted mb-2">Kode: ELK-PWR-04</small>
-                            <p class="text-muted small mb-3 flex-grow-1">Catu daya laboratorium teregulasi linier dengan proteksi Over Voltage (OVP) dan Over Current (OCP).</p>
-                            <a href="{{ url('/#form-pinjam') }}" class="btn btn-primary btn-sm rounded-pill w-100 fw-bold">
-                                <i class="fa fa-clipboard-check me-1"></i>Ajukan Pinjam Alat Ini
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. Ultrasonic -->
-                <div class="col-lg-4 col-md-6 tool-item sensor wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="lab-card shadow-sm h-100 d-flex flex-column">
-                        <div class="lab-img-wrapper">
-                            <img src="{{ asset('img/lab-ultrasonic.svg') }}" alt="Ultrasonic">
-                            <span class="badge badge-available position-absolute top-0 end-0 m-3">
-                                <i class="fa fa-check-circle me-1"></i>Tersedia: 25 Unit
-                            </span>
-                        </div>
-                        <div class="p-4 d-flex flex-column flex-grow-1">
-                            <span class="badge bg-light text-primary border mb-2 align-self-start">Sensor &amp; Modul</span>
-                            <h5 class="fw-bold mb-1">Sensor Ultrasonik HC-SR04</h5>
-                            <small class="text-muted mb-2">Kode: SNS-ULT-01</small>
-                            <p class="text-muted small mb-3 flex-grow-1">Modul sensor jarak sonar non-kontak 2 cm - 400 cm untuk mikrokontroler Arduino &amp; ESP32.</p>
-                            <a href="{{ url('/#form-pinjam') }}" class="btn btn-primary btn-sm rounded-pill w-100 fw-bold">
-                                <i class="fa fa-clipboard-check me-1"></i>Ajukan Pinjam Alat Ini
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 6. Solder Station -->
-                <div class="col-lg-4 col-md-6 tool-item handheld wow fadeInUp" data-wow-delay="0.2s">
-                    <div class="lab-card shadow-sm h-100 d-flex flex-column">
-                        <div class="lab-img-wrapper">
-                            <img src="{{ asset('img/lab-soldering.svg') }}" alt="Soldering Station">
-                            <span class="badge badge-available position-absolute top-0 end-0 m-3">
-                                <i class="fa fa-check-circle me-1"></i>Tersedia: 10 Unit
-                            </span>
-                        </div>
-                        <div class="p-4 d-flex flex-column flex-grow-1">
-                            <span class="badge bg-light text-primary border mb-2 align-self-start">Tools Handheld</span>
-                            <h5 class="fw-bold mb-1">Digital Soldering Station ESD 60W</h5>
-                            <small class="text-muted mb-2">Kode: TLS-SLD-01</small>
-                            <p class="text-muted small mb-3 flex-grow-1">Stasiun solder digital anti-statis (ESD-safe) pengatur suhu presisi 200°C - 480°C dan dudukan keramik.</p>
-                            <a href="{{ url('/#form-pinjam') }}" class="btn btn-primary btn-sm rounded-pill w-100 fw-bold">
-                                <i class="fa fa-clipboard-check me-1"></i>Ajukan Pinjam Alat Ini
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                @endforelse
             </div>
         </div>
     </div>

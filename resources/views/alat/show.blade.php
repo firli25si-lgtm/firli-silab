@@ -26,8 +26,32 @@
         <div class="col-md-5">
             <div class="card">
                 <div class="card-body text-center p-4">
-                    @if($alat->gambar)
-                        <img src="{{ asset('storage/' . $alat->gambar) }}" alt="{{ $alat->nama_alat }}" class="img-fluid rounded mb-3" style="max-height: 280px; object-fit: cover;">
+                    @php
+                        $imagePaths = $alat->all_image_paths;
+                    @endphp
+                    @if(count($imagePaths) > 1)
+                        <div id="alatShowCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+                            <div class="carousel-inner rounded">
+                                @foreach($imagePaths as $idx => $path)
+                                    <div class="carousel-item {{ $idx === 0 ? 'active' : '' }}">
+                                        <img src="{{ asset('storage/' . $path) }}" alt="{{ $alat->nama_alat }}" class="img-fluid rounded" style="max-height: 280px; width: 100%; object-fit: cover;">
+                                    </div>
+                                @endforeach
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#alatShowCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#alatShowCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <div class="d-flex justify-content-center gap-2 flex-wrap mb-3">
+                            @foreach($imagePaths as $idx => $path)
+                                <img src="{{ asset('storage/' . $path) }}" alt="Thumb {{ $idx + 1 }}" data-bs-target="#alatShowCarousel" data-bs-slide-to="{{ $idx }}" class="rounded border" style="width: 52px; height: 52px; object-fit: cover; cursor: pointer;">
+                            @endforeach
+                        </div>
+                    @elseif(count($imagePaths) === 1)
+                        <img src="{{ asset('storage/' . $imagePaths[0]) }}" alt="{{ $alat->nama_alat }}" class="img-fluid rounded mb-3" style="max-height: 280px; object-fit: cover;">
                     @else
                         <div class="bg-light py-5 rounded mb-3 text-secondary">
                             <i class="bi bi-camera fs-1 d-block mb-2"></i>

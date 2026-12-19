@@ -37,9 +37,35 @@
                         </div>
                     @endif
 
-                    <form method="post" action="{{ route('profile.update') }}">
+                    <form method="post" action="{{ route('profile.update') }}" enctype="multipart/form-data">
                         @csrf
                         @method('patch')
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            @if ($user->profile_photo_url)
+                                <img src="{{ $user->profile_photo_url }}" alt="Foto Profil {{ $user->name }}" class="rounded-circle border object-fit-cover" style="width: 72px; height: 72px; object-fit: cover;">
+                            @else
+                                <div class="rounded-circle bg-light-primary text-primary d-flex align-items-center justify-content-center border" style="width: 72px; height: 72px; font-size: 28px;">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                            @endif
+                            <div class="flex-grow-1">
+                                <label for="profile_picture" class="form-label fw-bold mb-1">Foto Profil</label>
+                                <input type="file" id="profile_picture" name="profile_picture" class="form-control @error('profile_picture') is-invalid @enderror" accept="image/jpeg,image/png,image/jpg,image/gif,image/webp">
+                                <small class="text-muted">Format: JPG, PNG, GIF, WEBP. Maksimal 2MB.</small>
+                                @error('profile_picture')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                                @if ($user->profile_picture)
+                                    <div class="form-check mt-2">
+                                        <input class="form-check-input" type="checkbox" name="remove_profile_picture" value="1" id="remove_profile_picture">
+                                        <label class="form-check-label text-danger small" for="remove_profile_picture">
+                                            Hapus foto profil saat ini
+                                        </label>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
 
                         <div class="form-group mb-3">
                             <label for="name" class="form-label">Nama Lengkap</label>

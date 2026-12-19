@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'is_admin', 'role', 'google_id', 'avatar'])]
+#[Fillable(['name', 'email', 'password', 'is_admin', 'role', 'google_id', 'avatar', 'profile_picture'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -53,6 +53,24 @@ class User extends Authenticatable
     public function getRoleNameAttribute(): string
     {
         return $this->isAdmin() ? 'Admin' : 'Peminjam (Mahasiswa)';
+    }
+
+    /**
+     * Get profile photo URL (uploaded local profile picture or Google avatar)
+     */
+    public function getProfilePhotoUrlAttribute(): ?string
+    {
+        if ($this->profile_picture) {
+            return asset('storage/' . $this->profile_picture);
+        }
+
+        if ($this->avatar) {
+            return str_starts_with($this->avatar, 'http')
+                ? $this->avatar
+                : asset('storage/' . $this->avatar);
+        }
+
+        return null;
     }
 
     /**
